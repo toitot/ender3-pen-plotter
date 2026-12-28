@@ -1,38 +1,34 @@
-# Ender 3 Pen Plotter & Fusion 360 Workflow
+# Ender 3 Pen Plotter
 
-A beginner-friendly open-source workflow for turning an **Ender 3** into a **pen plotter**, combining **Fusion 360** CAD modeling (assisted by **Antigravity** with a Fusion 360 skill and an **MCP** server), **Inkscape** vector conversion, a Python G-code cleaner GUI (`gcode_cleaner_gui.py`), and **Pronterface**.
+Turn an **Ender 3** into a **pen plotter** with a 3D-printed pen holder and `pen_plotter.py`, a small desktop tool. It opens G-code made with **Inkscape** (Gcodetools) or plain images, places the drawing on your sheet, and draws it over USB. It can also write a G-code file for the SD card.
 
 > **Note:** This is my very first project published on GitHub. Feedback, suggestions, and tips are very welcome!
+
+![Printer tab](images/printer.png)
 
 ---
 
 ## What This Project Includes
 
-- **G-Code Cleaner GUI (`gcode_cleaner_gui.py`)**: A Python + Tkinter graphical utility that cleans and prepares G-code exported from Inkscape (**Gcodetools**) for pen plotting on an Ender 3:
-  - Centers artwork around a configurable `(X, Y)` drawing center.
-  - Controls pen-up height (`Z`), Z speed, drawing speed, travel speed, acceleration (`M204`), and jerk (`M205`).
-  - Optimizes toolpaths by sorting paths, merging nearby paths within a set threshold, and simplifying curve tolerance.
-  - Estimates minimum plotting time, warns if dimensions exceed the configured working area, and saves user settings to `~/.nettoyer_gui.json`.
-- **3D Modeling Workflow**: Parts and mounts (such as pen holders, spacers, and hardware adapters) modeled in **Fusion 360** with **Antigravity** using a Fusion 360 skill and an **MCP** (*Model Context Protocol*) server. Remember to extrude sketches as **Solid** bodies rather than open surfaces.
-- **3D Printing Files**: Printable STL / 3MF files are shared on **Bambu (MakerWorld)**, **Thingiverse**, and **Cults3D** (links below).
+- **Plotter tool (`pen_plotter.py`)**, Python + Tkinter:
+  - Opens Gcodetools G-code, image files, or an image pasted with Ctrl+V.
+  - Turns images into pen lines: outlines, centre line or hatching.
+  - Real-size preview: drag, resize, rotate, centre the drawing or fill the sheet.
+  - Saved sheets: set two corners once, then pick the sheet from a list.
+  - USB control without Pronterface: home, moves, draw, pause, resume, stop, emergency stop.
+  - Speed slider from slow to insane, usable while drawing.
+  - Sorts and merges paths, estimates the drawing time, and warns if the drawing does not fit.
+- **3D printing files**: in the [`3d-models`](3d-models) folder.
+- **3D modeling workflow**: the parts (pen holder, spacers) are modeled in **Fusion 360** with **Antigravity**, using a Fusion 360 skill and an **MCP** (*Model Context Protocol*) server. Remember to extrude sketches as **Solid** bodies rather than open surfaces.
 
 ---
-
-## Prerequisites
-
-Make sure you have the following tools installed before running the workflow:
-
-1. **Python 3** (with `tkinter` included in most standard Python installations).
-2. **Optional drag-and-drop package** for `gcode_cleaner_gui.py`:
-   ```bash
-   pip install tkinterdnd2
 
 ## Part 1: 3D Printing & Assembly Guide
 
 Good news: **no extra screws or hardware are required!** Everything mounts directly onto the Ender 3 using the original screws from the print head.
 
 ### 1. Print the Parts & Check Pen Compatibility
-Download the `.stl` / `.3mf` files from MakerWorld / Thingiverse / Cults3D and print:
+Print:
 - The **main body** (pen holder structure)
 - The **spacers** (for a solid, wobble-free fit against the X-carriage)
 
@@ -42,17 +38,82 @@ Download the `.stl` / `.3mf` files from MakerWorld / Thingiverse / Cults3D and p
 - Make sure the printer is **powered off and completely cooled down**.
 - Unscrew the original print head from the X-axis carriage and keep the screws safely nearby.
 - Carefully place the print head off to the side so it does not pull on the cables or get in the way of the X/Y movement.
-- **Safety warning:** Since the print head is still connected, **never heat the nozzle** while using the Ender 3 as a pen plotter. (We will make sure the G-code sends no heating commands in the software steps below.)
+- **Safety warning:** Since the print head is still connected, **never heat the nozzle** while using the Ender 3 as a pen plotter. `pen_plotter.py` sends no heating commands.
 
-![Print head resting safely to the side](images/04_tete_demontee_cote.jpg)
+<!-- Photo to add: ![Print head resting safely to the side](images/04_tete_demontee_cote.jpg) -->
 
 ### 3. Mount the Pen Holder
 - Position the **spacers** between the X-axis carriage and the printed main body so the holder stays perfectly rigid and straight.
 - Fasten everything back onto the X-carriage using the **original screws** you just removed. Do not overtighten to avoid cracking the 3D-printed parts.
 
-![Top view showing the spacers with an arrow](images/05_montage_entretoises.jpg)
+<!-- Photo to add: ![Top view showing the spacers with an arrow](images/05_montage_entretoises.jpg) -->
 
 ### 4. Insert Your Pen
 Slide your pen into the holder and make sure it is firmly held in place without wobbling.
 
-![Final pen plotter setup on the Ender 3](images/06_montage_final_stylo.jpg)
+<!-- Photo to add: ![Final pen plotter setup on the Ender 3](images/06_montage_final_stylo.jpg) -->
+
+---
+
+## Part 2: Install the Tool
+
+You need **Python 3** with `tkinter` (included in most standard installations). Developed with Python 3.12 on Windows 11.
+
+```bash
+python -m pip install -r requirements.txt
+python pen_plotter.py
+```
+
+The packages are `pyserial` (USB control), `pillow` (images) and `tkinterdnd2` (drag and drop).
+
+---
+
+## Part 3: Your First Drawing
+
+### 1. Create Your Sheet
+Connect the printer, click **Home**, then **New**. Move the pen to the bottom-left corner of the paper, lower it until it touches, and click **Bottom-left here**. Do the same for the top-right corner, then **Save**.
+
+![Creating a sheet](images/new-sheet.png)
+
+### 2. Open and Place a Drawing
+Try [`examples/flower.gcode`](examples/flower.gcode), open a file exported with Gcodetools, or paste any image.
+
+![Convert tab](images/convert.png)
+
+Images are turned into lines in their own window:
+
+![Outlines](images/image-outlines.png)
+
+![Hatching](images/image-hatching.png)
+
+### 3. Draw
+In the **Printer** tab, run **Outline test (pen up)** first, then **Draw**.
+
+![Drawing in progress](images/drawing.png)
+
+### Speeds
+
+| Level | Drawing speed | Acceleration |
+|---|---|---|
+| Slow | 15 mm/s | 300 mm/s² |
+| Gentle | 30 mm/s | 500 mm/s² |
+| Normal | 50 mm/s | 1000 mm/s² |
+| Fast | 100 mm/s | 2000 mm/s² |
+| Very fast | 167 mm/s | 3000 mm/s² |
+| Insane | 300 mm/s | 5000 mm/s² |
+
+Go up one level at a time. If the drawing suddenly shifts, the printer skipped steps: stop, home again and use a lower level.
+
+---
+
+## Good to Know
+
+- Z=0 is the height of the pen on the paper. The tool never goes below the Z endstop.
+- Firmware position limits are turned off while connected and turned back on when you disconnect. Keep the power switch within reach.
+- Close Pronterface before connecting: only one program can use the USB port.
+- An SD card file homes X and Y only. Put the pen on the paper and send `G92 Z0` first.
+- Settings are saved in `.nettoyer_gui.json` in your user folder.
+
+## License
+
+See [LICENSE](LICENSE).
