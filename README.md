@@ -18,7 +18,7 @@
   - USB control without Pronterface: home, moves, draw, pause, resume, stop, emergency stop.
   - Speed slider from slow to insane, usable while drawing.
   - Sorts and merges paths, estimates the drawing time, and warns if the drawing does not fit.
-- **3D printing files**: in the [`3d-models`](3d-models) folder.
+- **Example drawings**: four ready-to-use G-code files in the [`examples`](examples) folder. [`3d-models`](3d-models) folder.
 - **3D modeling workflow**: the parts (pen holder, spacers) are modeled in **Fusion 360** with **Antigravity**, using a Fusion 360 skill and an **MCP** (*Model Context Protocol*) server. Remember to extrude sketches as **Solid** bodies rather than open surfaces.
 
 ---
@@ -76,7 +76,7 @@ Connect the printer, click **Home**, then **New**. Move the pen to the bottom-le
 ![Creating a sheet](images/new-sheet.png)
 
 ### 2. Open and Place a Drawing
-Try [`examples/flower.gcode`](examples/flower.gcode), open a file exported with Gcodetools, or paste any image.
+Start with one of the [examples](#example-drawings), open a file exported with Gcodetools, or paste any image.
 
 ![Convert tab](images/convert.png)
 
@@ -103,6 +103,23 @@ In the **Printer** tab, run **Outline test (pen up)** first, then **Draw**.
 | Insane | 300 mm/s | 5000 mm/s² |
 
 Go up one level at a time. If the drawing suddenly shifts, the printer skipped steps: stop, home again and use a lower level.
+
+---
+
+## Example Drawings
+
+No drawing yet? The [`examples`](examples) folder has four G-code files to try:
+
+| File | Size | Good for |
+|---|---|---|
+| [`hello.gcode`](examples/hello.gcode) | 130 x 49 mm | A quick first test |
+| [`flower.gcode`](examples/flower.gcode) | 166 x 124 mm | Smooth curves |
+| [`mountains.gcode`](examples/mountains.gcode) | 150 x 146 mm | Many pen lifts |
+| [`spirograph.gcode`](examples/spirograph.gcode) | 150 x 150 mm | One long line, to try the speeds |
+
+![Preview of the example drawings](images/examples.png)
+
+**Open them in `pen_plotter.py`, do not send them straight to the printer:** like any Gcodetools file, they lower the pen to Z-1. The tool places them on your sheet and sets the right pen height.
 
 ---
 
