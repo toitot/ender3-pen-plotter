@@ -1,6 +1,6 @@
 # Ender 3 Pen Plotter
 
-Turn an **Ender 3** into a **pen plotter** with a 3D-printed pen holder and `pen_plotter.py`, a small desktop tool. It opens G-code made with **Inkscape** (Gcodetools) or plain images, places the drawing on your sheet, and draws it over USB. It can also write a G-code file for the SD card.
+**Ender 3 pen plotter** by [toitot](https://github.com/toitot): turn a **Creality Ender 3** 3D printer into a **pen plotter** (drawing machine) with a 3D-printed pen holder and `pen_plotter.py`, a free Python desktop tool. It opens G-code made with **Inkscape** (Gcodetools) or plain images, places the drawing on your sheet, and draws it over USB. It can also write a G-code file for the SD card.
 
 > **Note:** This is my very first project published on GitHub. Feedback, suggestions, and tips are very welcome!
 
