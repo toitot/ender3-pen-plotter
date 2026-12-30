@@ -61,7 +61,9 @@ Slide your pen into the holder and make sure it is firmly held in place without 
 
 ## Part 2: Install the Tool
 
-You need **Python 3** with `tkinter` (included in most standard installations). Developed with Python 3.12 on Windows 11.
+You need:
+- An Ender 3 running **Marlin** firmware (the stock Creality firmware is based on Marlin)
+- **Python 3** with `tkinter` (included in most standard installations). Developed with Python 3.12 on Windows 11.
 
 ```bash
 python -m pip install -r requirements.txt
