@@ -74,6 +74,7 @@ DEFAULTS = {
     "feuille": "",                 # name of the chosen one, copied in the values above
     "reduire": False,              # shrink drawings that are too large
     "z_leve": 1.5,
+    "z_contour": 1.5,              # pen height during the outline test
     "vitesse_z": 600.0,
     "vitesse_dessin": 3000.0,
     "vitesse_deplacement": 8000.0,
@@ -88,6 +89,7 @@ FIELDS = [
     ("plateau_x", "Bed width X (mm)", "Ender 3: 235. Also limits the moves", 10),
     ("plateau_y", "Bed depth Y (mm)", "Ender 3: 235. Also limits the moves", 10),
     ("z_leve", "Pen up height (mm)", "1.5 recommended, 2 to 2.5 if the paper is wavy", 0.1),
+    ("z_contour", "Pen height, outline test (mm)", "0 = the pen touches the paper", 0),
     ("vitesse_z", "Z speed (mm/min)", "Limited by Marlin anyway", 1),
     ("vitesse_dessin", "Drawing speed (mm/min)", "Lower it if the line gets faint", 1),
     ("vitesse_deplacement", "Travel speed (mm/min)", "Lower it if the printer skips steps", 1),
@@ -527,8 +529,9 @@ def make_gcode(d, pl, c, outline=False, home=True):
                              "Use 'Fill sheet' or reduce its size." % (w, h, aw, ah))
         raise ValueError("The drawing sticks out of the sheet. Move it back inside.")
     if outline:
-        result, suffix = build_outline(d, pl, c, home), "_outline.gcode"
-        msgs = ["The pen stays up and goes around the drawing (%.1f x %.1f mm)." % (w, h)]
+        result, suffix = build_outline(d, pl, dict(c, z_leve=c["z_contour"]), home), "_outline.gcode"
+        msgs = ["The pen goes around the drawing (%.1f x %.1f mm), %g mm above the paper."
+                % (w, h, c["z_contour"])]
     else:
         paths, before, _ = prepare_paths(d.text, c, pl.scale)
         paths = transform(paths, d, pl)
@@ -826,8 +829,10 @@ class Job:
             self.times.append(secs)
 
     def check_limits(self, c):
-        """Never send a move past the bed."""
-        for x, y, _ in self.track:
+        """Never send a move past the bed, or into the top of the printer."""
+        for x, y, z in self.track:
+            if z is not None and z > 200:
+                raise ValueError("Pen height too large: 200 mm at most.")
             if (x is not None and not -0.01 <= x <= c["plateau_x"] + 0.01) \
                     or (y is not None and not -0.01 <= y <= c["plateau_y"] + 0.01):
                 raise ValueError("The drawing goes past the bed (X%.1f Y%.1f). Check the chosen "
@@ -1099,7 +1104,7 @@ class PrinterLink:
 
     def send_job(self, job, c):
         fz = int(c["vitesse_z"])
-        up = "G0 Z%.3f F%d" % (c["z_leve"], fz)
+        up = "G0 Z%.3f F%d" % (c["z_contour" if job.outline else "z_leve"], fz)
         try:
             if not self.homed:
                 raise Refused("Click Home before drawing.")
@@ -2424,7 +2429,8 @@ class Application:
             return
         name = self.settings["feuille"]
         text = ('Chosen sheet: "%s".\n\n' % name) + (
-                "The pen stays up and goes around the drawing.\n\nStart?" if outline else
+                "The pen goes around the drawing, %g mm above the paper.\n\nStart?"
+                % self.settings["z_contour"] if outline else
                 "Check that the sheet is in place and that nothing blocks the bed.\nKeep the "
                 "power switch within reach.\n\nStart drawing?")
         if messagebox.askyesno("Start", text):

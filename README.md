@@ -91,7 +91,7 @@ Images are turned into lines in their own window:
 ![Hatching](images/image-hatching.png)
 
 ### 3. Draw
-In the **Printer** tab, run **Outline test (pen up)** first, then **Draw**.
+In the **Printer** tab, run **Outline test (pen up)** first, then **Draw**. The outline test shows the size and place of the drawing on the paper. You can set its pen height in **Settings** ("Pen height, outline test").
 
 ![Drawing in progress](images/drawing.png)
 
