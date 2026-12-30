@@ -2,6 +2,8 @@
 
 **Ender 3 pen plotter** by [toitot](https://github.com/toitot): turn a **Creality Ender 3** 3D printer into a **pen plotter** (drawing machine) with a 3D-printed pen holder and `pen_plotter.py`, a free Python desktop tool. It opens G-code made with **Inkscape** (Gcodetools) or plain images, places the drawing on your sheet, and draws it over USB. It can also write a G-code file for the SD card.
 
+**Download the 3D-printed pen holder:** [MakerWorld](https://makerworld.com/en/models/3946407-ender-3-pen-plotter#profileId-4595240) | [Thingiverse](https://www.thingiverse.com/thing:7463060)
+
 > **Note:** This is my very first project published on GitHub. Feedback, suggestions, and tips are very welcome!
 
 ![Printer tab](images/printer.png)
@@ -18,18 +20,20 @@
   - USB control without Pronterface: home, moves, draw, pause, resume, stop, emergency stop.
   - Speed slider from slow to insane, usable while drawing.
   - Sorts and merges paths, estimates the drawing time, and warns if the drawing does not fit.
-- **Example drawings**: four ready-to-use G-code files in the [`examples`](examples) folder. [`3d-models`](3d-models) folder.
+- **Example drawings**: four ready-to-use G-code files in the [`examples`](examples) folder.
+- **3D printing files**: on [MakerWorld](https://makerworld.com/en/models/3946407-ender-3-pen-plotter#profileId-4595240) and [Thingiverse](https://www.thingiverse.com/thing:7463060).
 - **3D modeling workflow**: the parts (pen holder, spacers) are modeled in **Fusion 360** with **Antigravity**, using a Fusion 360 skill and an **MCP** (*Model Context Protocol*) server. Remember to extrude sketches as **Solid** bodies rather than open surfaces.
 
 ---
 
 ## Part 1: 3D Printing & Assembly Guide
 
-Good news: **no extra screws or hardware are required!** Everything mounts directly onto the Ender 3 using the original screws from the print head.
+Good news: **no hardware to buy!** Everything mounts directly onto the Ender 3 using the original screws from the print head, and the extra screw is 3D printed.
 
 ### 1. Print the Parts & Check Pen Compatibility
-Print:
+Download the files from [MakerWorld](https://makerworld.com/en/models/3946407-ender-3-pen-plotter#profileId-4595240) or [Thingiverse](https://www.thingiverse.com/thing:7463060) and print:
 - The **main body** (pen holder structure)
+- The **screw** (1x)
 - The **spacers** (for a solid, wobble-free fit against the X-carriage)
 
 **Pen compatibility:** Most standard pens fit in the holder (ballpoint pens, fineliners, gel pens, etc.), as long as their diameter does not exceed the holder's inner diameter.
